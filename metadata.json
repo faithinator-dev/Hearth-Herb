@@ -1,0 +1,6 @@
+{
+  "name": "Hearth & Herb",
+  "description": "Offline-first culinary recipe app with Firebase synchronization, real-time collections, and complete Flutter source architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

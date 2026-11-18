@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, dietary preferences, and offline sync settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "dietaryPreferences": {
+          "type": "array",
+          "description": "Up to 8 dietary tags preferred by the user."
+        },
+        "offlineAutoCache": {
+          "type": "boolean"
+        },
+        "measurementUnit": {
+          "type": "string",
+          "enum": ["metric", "imperial"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "offlineAutoCache", "measurementUnit", "createdAt", "updatedAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "User-created or curated culinary recipe with URL image reference and sync versioning.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Breakfast",
+            "Mains",
+            "Pasta & Grains",
+            "Salads",
+            "Desserts",
+            "Quick 20-Min",
+            "Plant-Based",
+            "Baking"
+          ]
+        },
+        "cuisine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Challenging"]
+        },
+        "prepMinutes": {
+          "type": "integer"
+        },
+        "cookMinutes": {
+          "type": "integer"
+        },
+        "servings": {
+          "type": "integer"
+        },
+        "dietaryTags": {
+          "type": "array",
+          "description": "Bounded list of up to 8 dietary labels."
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "Bounded list of up to 50 ingredient objects."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Bounded list of up to 40 cooking step strings."
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "clientUpdatedAt": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "title",
+        "description",
+        "imageUrl",
+        "category",
+        "cuisine",
+        "difficulty",
+        "prepMinutes",
+        "cookMinutes",
+        "servings",
+        "dietaryTags",
+        "ingredients",
+        "steps",
+        "isPublic",
+        "version",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FavoriteEntry": {
+      "title": "FavoriteEntry",
+      "description": "User favorite recipe reference with snapshot metadata for instant offline display.",
+      "type": "object",
+      "properties": {
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedOffline": {
+          "type": "boolean"
+        },
+        "titleSnapshot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "imageUrlSnapshot": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "categorySnapshot": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "totalMinutesSnapshot": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recipeId",
+        "userId",
+        "savedOffline",
+        "titleSnapshot",
+        "imageUrlSnapshot",
+        "categorySnapshot",
+        "totalMinutesSnapshot",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecentViewEntry": {
+      "title": "RecentViewEntry",
+      "description": "Recently viewed recipe record for quick resume.",
+      "type": "object",
+      "properties": {
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "viewedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipeId", "userId", "viewedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and account preferences."
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "Public and user-authored recipes with URL image references."
+    },
+    "/users/{userId}/favorites/{recipeId}": {
+      "schema": { "$ref": "#/entities/FavoriteEntry" },
+      "description": "User favorite recipes and offline save markers."
+    },
+    "/users/{userId}/recentViews/{recipeId}": {
+      "schema": { "$ref": "#/entities/RecentViewEntry" },
+      "description": "User recently viewed recipe timestamps."
+    }
+  }
+}
